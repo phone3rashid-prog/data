@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Share</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;font-family:Arial;color:#202c33}
+header{background:#075e54;color:white;text-align:center;padding:28px 15px;border-radius:0 0 25px 25px}
+.logo{font-size:42px}
+h2{margin:8px}
+header p{font-size:13px;color:#d7eee8}
+main{max-width:480px;margin:20px auto;padding:0 15px}
+.card{background:white;padding:18px;border-radius:17px;margin-bottom:15px;box-shadow:0 3px 12px #0001}
+h3{margin:0 0 14px}
+.option{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.option:last-child{border:0}
+.ico{font-size:25px}
+.info{flex:1}
+.info b{display:block;font-size:14px}
+.info small{color:#84939a;font-size:12px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#128c7e}
+input[type=file]{display:none}
+.choose{display:inline-block;background:#e5f5f0;color:#087c69;padding:12px;border-radius:10px;cursor:pointer}
+#filelist{font-size:12px;line-height:2;margin-top:12px;overflow-wrap:anywhere}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7}
+button{width:100%;padding:16px;background:#128c7e;color:white;border:0;border-radius:12px;font-size:17px;font-weight:bold}
+button:disabled{opacity:.5}
+#status{text-align:center;color:#087c69;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#89969c;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🟢</div>
+<h2>Data Share</h2>
+<p>مركز مشاركة ملفات WhatsApp</p>
+</header>
+
+<main>
+<div class="card">
+<h3>📤 اختر البيانات التي تريد مشاركتها</h3>
+
+<div class="option">
+<span class="ico">💬</span>
+<div class="info"><b>رسائل WhatsApp</b><small>محادثات تم تصديرها بنفسك</small></div>
+<input type="checkbox" id="chat">
+</div>
+
+<div class="option">
+<span class="ico">🖼️</span>
+<div class="info"><b>الصور</b><small>الصور التي تختارها</small></div>
+<input type="checkbox" id="photo">
+</div>
+
+<div class="option">
+<span class="ico">🎥</span>
+<div class="info"><b>الفيديوهات</b><small>مقاطع الفيديو المختارة</small></div>
+<input type="checkbox" id="video">
+</div>
+
+<div class="option">
+<span class="ico">📁</span>
+<div class="info"><b>المستندات</b><small>PDF و Word و Excel</small></div>
+<input type="checkbox" id="docs">
+</div>
+</div>
+
+<div class="card">
+<h3>📂 اختيار الملفات</h3>
+<label class="choose" for="files">اختيار ملفات من الهاتف</label>
+<input type="file" id="files" multiple>
+<div id="filelist">لم يتم اختيار ملفات.</div>
+</div>
+
+<div class="card">
+<h3>🔐 الموافقة على المشاركة</h3>
+<label class="consent">
+<input type="checkbox" id="agree">
+<span>أوافق على مشاركة الملفات التي اخترتها وإرسالها إلى المستلم.</span>
+</label>
+</div>
+
+<button id="send" disabled>موافق وإرسال</button>
+<div id="status"></div>
+</main>
+
+<footer>Data Share • مشاركة آمنة بموافقتك</footer>
+
+<script>
+const files=document.getElementById('files');
+const list=document.getElementById('filelist');
+const agree=document.getElementById('agree');
+const send=document.getElementById('send');
+
+files.addEventListener('change',()=>{
+list.innerHTML='';
+[...files.files].forEach(f=>{
+const p=document.createElement('div');
+p.textContent='📄 '+f.name+' ('+(f.size/1048576).toFixed(2)+' MB)';
+list.appendChild(p);
+});
+if(!files.files.length) list.textContent='لم يتم اختيار ملفات.';
+});
+
+agree.addEventListener('change',()=>{
+send.disabled=!agree.checked;
+});
+
+send.addEventListener('click',()=>{
+const selected=['chat','photo','video','docs']
+.some(id=>document.getElementById(id).checked);
+
+if(!selected || !files.files.length){
+document.getElementById('status').textContent='اختر نوع البيانات والملفات أولاً.';
+return;
+}
+document.getElementById('status').textContent=
+'تم تجهيز الملفات. الإرسال الفعلي يحتاج ربط السيرفر.';
+});
+</script>
+</body>
+</html>
+
